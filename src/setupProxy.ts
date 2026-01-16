@@ -1,0 +1,11 @@
+import {createProxyMiddleware} from 'http-proxy-middleware';
+
+module.exports = function (app: { use: (arg0: string, arg1: any) => void; }) {
+    app.use(
+        '/library-server',
+        createProxyMiddleware({
+            target: 'http://localhost:3000',
+            changeOrigin: true,
+        })
+    );
+};
